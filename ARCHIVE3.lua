@@ -3007,6 +3007,7 @@ toolsStorage[panelPartyName] = toolsStorage[panelPartyName] or {
   autoShare = false,
 
   palavraInvite = "",
+  enviarPalavraChave = true,
   soulider2 = false,
   minLevel = "",
   maxLevel = "",
@@ -3057,6 +3058,7 @@ if not cfgParty.autoPartyList then cfgParty.autoPartyList = {} end
 if cfgParty.enabled == nil then cfgParty.enabled = true end
 
 if cfgParty.palavraInvite == nil then cfgParty.palavraInvite = "" end
+if cfgParty.enviarPalavraChave == nil then cfgParty.enviarPalavraChave = true end
 if cfgParty.soulider2 == nil then cfgParty.soulider2 = false end
 if cfgParty.minLevel == nil then cfgParty.minLevel = "" end
 if cfgParty.maxLevel == nil then cfgParty.maxLevel = "" end
@@ -3431,8 +3433,17 @@ AutoPartyListWindow < MainWindow
       text: I'm Leader
       text-auto-resize: true
 
+    CheckBox
+      id: enviarPalavraChave
+      anchors.top: soulider2.top
+      anchors.left: soulider2.right
+      margin-left: 28
+      text: Send Keyword
+      text-auto-resize: true
+      tooltip: enviar a palavra chave no chat
+
     HorizontalSeparator
-      anchors.top: prev.bottom
+      anchors.top: soulider2.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 7
@@ -3773,7 +3784,7 @@ if rootWidget then
       "flatInvite", "flatSay", "flatBan",
       "txtLeader", "soulider", "creatureMove", "autoShare",
       "lstAutoParty", "playerName", "addPlayer",
-      "palavraInvite", "soulider2", "textMinLevel", "textMaxLevel",
+      "palavraInvite", "soulider2", "enviarPalavraChave", "textMinLevel", "textMaxLevel",
       "palavraPedirPT", "pedirParty", "aceitarParty",
       "pedirPartyDist", "askPartyPosText", "savePartyPos", "clearPartyPos",
       "maxPartyPlayersLabel", "maxPartyPlayersScroll",
@@ -3985,6 +3996,13 @@ if rootWidget then
   autoPartyListWindow.soulider2.onClick = function(widget)
     cfgParty.soulider2 = not (cfgParty.soulider2 == true)
     widget:setChecked(cfgParty.soulider2)
+    saveAutoParty()
+  end
+
+  autoPartyListWindow.enviarPalavraChave:setChecked(cfgParty.enviarPalavraChave == true)
+  autoPartyListWindow.enviarPalavraChave.onClick = function(widget)
+    cfgParty.enviarPalavraChave = not cfgParty.enviarPalavraChave
+    widget:setChecked(cfgParty.enviarPalavraChave)
     saveAutoParty()
   end
 
@@ -4399,7 +4417,7 @@ end)
 
 local lastAppearTalk = 0
 onCreatureAppear(function(creature)
-  if not cfgParty.enabled or not cfgParty.soulider2 then return end
+  if not cfgParty.enabled or not cfgParty.soulider2 or not cfgParty.enviarPalavraChave then return end
   if not creature:isPlayer() or creature:isLocalPlayer() then return end
 
   if creature:isPartyMember() or creature:getShield() == 2 then return end
@@ -4498,7 +4516,6 @@ macro(200, function()
     end
   end
 end)
-
 
 -- =========================
 -- EATFOOD
