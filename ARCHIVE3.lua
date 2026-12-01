@@ -16018,21 +16018,6 @@ local AUTO_ICONS = {
   },
 
   {
-    key = "chase_mode",
-    itemId = 52662,
-    text = "CHASE",
-    show = false,
-
-    read = function()
-      return g_game.getChaseMode() == 1
-    end,
-
-    write = function(state)
-      g_game.setChaseMode(state and 1 or 0)
-    end
-  },
-
-  {
     key = "util_open_next_bp",
     storageKey = "proximaBp",
     itemId = 2854,
