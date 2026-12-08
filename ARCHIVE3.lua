@@ -13996,6 +13996,7 @@ end
 end)
 
 lnsRunBlock("ICONES", function()
+
 setDefaultTab("Main")
 
 --==================================================
@@ -15266,7 +15267,24 @@ local function saveFoodRecoveryIcon()
   end
 end
 
+local olx = macro(200, "Attack Follow", function()
+      if not g_game.isOnline() or not g_game.isAttacking() then return end
+      if not g_game.getChaseMode or g_game.getChaseMode() ~= 1 then
+        g_game.setChaseMode(1)
+      end
+    end, rightPanel)
+if olx.switch then olx.switch:hide() end
+
 local AUTO_ICONS = {
+  {
+    key = "chase_mode",
+    itemId = 3555,
+    text = "CHASE",
+    show = false,
+    read = function() return olx.isOn() end,
+    write = function(state) olx.setOn(state) end
+  },
+
   {
     key = "attackbot",
     storageKey = "comboButton",
@@ -16797,20 +16815,13 @@ iconesInterface.pesquisaIcons.onTextChange = function(_, text)
   end
 end
 
-macro(20, function()
-  if not boundStates["chase_mode"] then return end
-
-  if g_game.getChaseMode() ~= 1 then
-    g_game.setChaseMode(1)
-  end
-end)
-
 macro(2000, function()
   updateAllIcons()
 end)
 
 updateAllIcons()
 saveIcons()
+
 
 end)
 
